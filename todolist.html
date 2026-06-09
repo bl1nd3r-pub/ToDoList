@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo List</title>
+
+    <!-- Подключение шрифтов Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <h1 class="app-title">Список дел</h1>
+
+        <!-- Блок ввода новой задачи -->
+        <div class="input-group">
+            <input type="text" class="input-field" placeholder="Новый элемент списка">
+            <button class="btn btn-create">Создать</button>
+            <button class="btn btn-clear">Очистить всё</button>
+        </div>
+
+        <!-- Контейнер для списка задач -->
+        <div class="task-list" id="taskList">
+            <!-- Пример 1: Выполненная задача -->
+            <div class="task-item task-item--completed">
+                <div class="task-content">
+                    <span class="task-check">✓</span>
+                    <div class="task-info">
+                        <span class="task-text">Почесать кошку</span>
+                        <span class="task-date">от 14.08.2023</span>
+                    </div>
+                </div>
+                <button class="task-delete">×</button>
+            </div>
+
+            <!-- Пример 2: Обычная задача -->
+            <div class="task-item">
+                <div class="task-content">
+                    <div class="task-info">
+                        <span class="task-text">Полить картошку</span>
+                        <span class="task-date">от 04.05.2022</span>
+                    </div>
+                </div>
+                <button class="task-delete">×</button>
+            </div>
+
+            <!-- Пример 3: Обычная задача -->
+            <div class="task-item">
+                <div class="task-content">
+                    <div class="task-info">
+                        <span class="task-text">Сложить в лукошко</span>
+                        <span class="task-date">от 19.05.2022</span>
+                    </div>
+                </div>
+                <button class="task-delete">×</button>
+            </div>
+        </div>
+
+        <!-- Панель управления: фильтры и сортировка -->
+        <div class="controls">
+            <div class="filters">
+                <a href="#" class="filter-link" data-filter="done">Сделано (<span id="countDone">0</span>)</a>
+                <a href="#" class="filter-link" data-filter="todo">Не сделано (<span id="countTodo">0</span>)</a>
+                <a href="#" class="filter-link active" data-filter="all">Все (<span id="countAll">0</span>)</a>
+            </div>
+            
+            <!-- Блок сортировки -->
+            <div class="sort-wrapper">
+                <a href="#" class="sort-toggle">Все (3) ⇅</a>
+                <ul class="sort-menu hidden">
+                    <li data-sort="newest">Самые новые</li>
+                    <li data-sort="oldest">Самые старые</li>
+                    <li data-sort="az">А-Я</li>
+                    <li data-sort="za">Я-А</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Футер -->
+        <footer class="app-footer">
+            <hr class="footer-line">
+            <p class="copyright">Copyright © bl1nd3r</p>
+        </footer>
+    </div>
+
+</body>
+</html>
